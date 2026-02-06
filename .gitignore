@@ -1,0 +1,13 @@
+# Large files
+*.mp4
+*.npy
+*.npz
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+*.pyo

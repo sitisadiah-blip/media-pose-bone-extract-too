@@ -1,0 +1,94 @@
+# Dance Video Processing Pipeline Configuration
+# =============================================
+
+# Video Processing Parameters
+video:
+  target_fps: 30
+  target_resolution: [1280, 720]
+  target_format: mp4
+  codec: libx264
+
+# Pose Extraction Parameters (MediaPipe)
+pose:
+  model: mediapipe_pose
+  keypoint_count: 33
+  output_xyz: true
+  output_confidence: true
+  smooth_landmarks: true
+  min_detection_confidence: 0.5
+  min_tracking_confidence: 0.5
+
+# Root (Hip Center) Definition
+root:
+  # MediaPipe keypoint indices for hips
+  left_hip_idx: 23
+  right_hip_idx: 24
+
+# Clip Generation Parameters
+clip:
+  window_seconds: 8.0    # 8 seconds per clip
+  step_seconds: 4.0     # 4 second step (50% overlap)
+  min_confidence_threshold: 0.6
+  max_missing_ratio: 0.05
+  max_foot_out_of_frame_ratio: 0.1
+
+# Quality Filter Thresholds
+quality:
+  min_mean_confidence: 0.6
+  max_missing_ratio: 0.05
+  # Critical keypoints that must be visible
+  critical_keypoints:
+    - 23  # left_hip
+    - 24  # right_hip
+    - 25  # left_knee
+    - 26  # right_knee
+    - 27  # left_ankle
+    - 28  # right_ankle
+    - 11  # left_shoulder
+    - 12  # right_shoulder
+
+# Keypoint Index Mapping (MediaPipe Pose 33-point)
+# Reference: https://developers.google.com/mediapipe/solutions/vision/pose_landmarker
+keypoint_names:
+  0: "NOSE"
+  1: "LEFT_EYE_INNER"
+  2: "LEFT_EYE"
+  3: "LEFT_EYE_OUTER"
+  4: "RIGHT_EYE_INNER"
+  5: "RIGHT_EYE"
+  6: "RIGHT_EYE_OUTER"
+  7: "LEFT_EAR"
+  8: "RIGHT_EAR"
+  9: "MOUTH_LEFT"
+  10: "MOUTH_RIGHT"
+  11: "LEFT_SHOULDER"
+  12: "RIGHT_SHOULDER"
+  13: "LEFT_ELBOW"
+  14: "RIGHT_ELBOW"
+  15: "LEFT_WRIST"
+  16: "RIGHT_WRIST"
+  17: "LEFT_PINKY"
+  18: "RIGHT_PINKY"
+  19: "LEFT_INDEX"
+  20: "RIGHT_INDEX"
+  21: "LEFT_THUMB"
+  22: "RIGHT_THUMB"
+  23: "LEFT_HIP"
+  24: "RIGHT_HIP"
+  25: "LEFT_KNEE"
+  26: "RIGHT_KNEE"
+  27: "LEFT_ANKLE"
+  28: "RIGHT_ANKLE"
+  29: "LEFT_HEEL"
+  30: "RIGHT_HEEL"
+  31: "LEFT_FOOT_INDEX"
+  32: "RIGHT_FOOT_INDEX"
+
+# Output Directory Structure
+paths:
+  raw_videos: "raw_videos"
+  processed_videos: "processed_videos"
+  pose: "pose"
+  clips: "clips"
+  docs: "docs"
+
